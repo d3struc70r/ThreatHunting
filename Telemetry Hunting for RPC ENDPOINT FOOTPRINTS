@@ -1,0 +1,14 @@
+//Attackers seen abusing blockchain RPC endpoints as Command-and-Control server. Instead of contacting a traditional malicious server, malware queries public RPC services (for example, Ethereum or Polygon nodes) to read data stored in blockchain transactions or smart contracts. The retrieved data may contain encrypted commands, URLs, IP addresses, or payload locations. Malware then connects to those locations to download and execute additional payloads. Because RPC endpoints are legitimate and widely used infrastructure, this traffic often blends into normal web activity and is harder to block or take down.
+DeviceNetworkEvents
+| where Timestamp > ago(250d)
+| where InitiatingProcessFileName has_any ("chrome", "msedge", "firefox", "brave", "opera", "vivaldi", "iexplore", "chromium", "safari")
+| where RemoteUrl has_any (
+    "publicnode.com", "tenderly.co", "1rpc.io", "onfinality.io",
+    "subquery.network", "drpc.org", "lava.build", "nodies.app",
+    "ankr.com", "blastapi.io", "quiknode.pro", "llamarpc.com",
+    "flashbots.net", "mevblocker.io", "payload.de", "cloud.ava.do",
+    "merkle.io", "bsc-dataseed", "binplorer.com", "blockchair.com",
+    "blockcypher.com", "ethplorer.io"
+  )
+| project Timestamp, DeviceName, InitiatingProcessFileName, RemoteUrl, RemoteIP
+| order by Timestamp desc
