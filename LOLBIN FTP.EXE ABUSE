@@ -1,0 +1,9 @@
+// Detection: ftp.exe spawning cmd.exe (LOLBin indirect command execution)
+DeviceProcessEvents
+| where InitiatingProcessFileName =~ "ftp.exe" or InitiatingProcessVersionInfoOriginalFileName =~"ftp.exe"
+| where FileName =~ "cmd.exe"
+| project Timestamp, DeviceId, DeviceName, ReportId,
+AccountName, AccountDomain,
+FtpLaunchedBy = InitiatingProcessParentFileName,
+FtpCommandLine = InitiatingProcessCommandLine,
+CmdCommandLine = ProcessCommandLine
